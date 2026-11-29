@@ -589,6 +589,10 @@ def build() -> None:
         th = SITE_DIR / "og-thumb.png"
         if th.exists():
             shutil.copy2(th, publish_dir / "og-thumb.png")
+
+        # 站点图标
+        for ico in SITE_DIR.glob("favicon-*.png"):
+            shutil.copy2(ico, publish_dir / ico.name)
         standalone_note = "teci-standalone.html + publish/index.html 已生成" + og_note
     else:
         standalone_note = "警告：index.html 里没找到数据脚本占位，单文件版未生成"

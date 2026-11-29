@@ -1,28 +1,46 @@
-@echo off
-REM 丢弃本地构建对 data\*.csv 的修改。
+﻿@echo off
+REM Discard local changes to data\*.csv so they do not conflict with the
+REM daily data commits made by CI.
 REM
-REM 背景：data\teci_history.csv 和 data\teci_snapshot.csv 由 CI 每天生成并提交，
-REM 本地跑 run.cmd 也会改写它们。若把本地版本提交，就会和 CI 的提交冲突。
+REM Why: data\teci_history.csv and data\teci_snapshot.csv are generated and
+REM committed by CI every day. Running run.cmd locally rewrites them too.
+REM If you commit your local copies, the next pull will conflict.
 REM
-REM 用法：本地构建完、提交前，双击运行一次；之后 Desktop 里只会剩下你真正的改动。
+REM Usage: double-click after a local build, before committing.
 
+setlocal
 cd /d "%~dp0.."
-git --version >nul 2>&1
-if errorlevel 1 (
-  echo 找不到 git 命令。请用 GitHub Desktop 的 "Discard changes" 丢弃这两个文件的修改：
-  echo   data\teci_history.csv
-  echo   data\teci_snapshot.csv
+
+set "GIT="
+
+where git >nul 2>&1
+if not errorlevel 1 set "GIT=git"
+
+if not defined GIT (
+  for /f "delims=" %%G in ('powershell -NoProfile -Command "Get-ChildItem -Path ([IO.Path]::Combine($env:LOCALAPPDATA,'GitHubDesktop')) -Filter git.exe -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -like '*resources\app\git\cmd\git.exe' } | Select-Object -First 1 -ExpandProperty FullName"') do set "GIT=%%G"
+)
+
+if not defined GIT (
+  echo git not found.
+  echo.
+  echo Use GitHub Desktop instead:
+  echo   1. Open the Changes panel
+  echo   2. Right-click data\teci_history.csv  -^> Discard changes
+  echo   3. Right-click data\teci_snapshot.csv -^> Discard changes
+  echo.
   pause
   exit /b 1
 )
 
-git checkout -- data/teci_history.csv data/teci_snapshot.csv
+"%GIT%" checkout -- data/teci_history.csv data/teci_snapshot.csv
 if errorlevel 1 (
-  echo 恢复失败。你可以在 GitHub Desktop 里右键这两个文件，选择 Discard changes。
+  echo Failed to restore.
+  echo Use GitHub Desktop: right-click the two files -^> Discard changes.
   pause
   exit /b 1
 )
 
-echo 已丢弃 data\teci_history.csv 与 data\teci_snapshot.csv 的本地修改。
-echo 现在可以正常提交并推送了。
-timeout /t 3 >nul
+echo Restored data\teci_history.csv and data\teci_snapshot.csv to the repo version.
+echo You can commit and push now.
+pause
+exit /b 0
