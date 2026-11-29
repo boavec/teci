@@ -57,6 +57,22 @@
 
 ---
 
+## 一个必须知道的规则
+
+data/teci_history.csv 和 data/teci_snapshot.csv **由 CI 每天生成并提交**，本地跑 
+un.cmd
+也会改写它们。**不要提交这两个文件的本地改动**，否则会和你自己的 CI 提交冲突。
+
+本地构建完、提交前，双击运行一次：
+
+`
+scripts\discard_data.cmd
+`
+
+它会把这两个文件恢复成仓库版本，Desktop 里就只剩你真正的改动了。
+
+---
+
 ## 目录结构
 
 ```
