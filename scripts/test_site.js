@@ -137,6 +137,15 @@ const matrix = get("#matrix-tbl").innerHTML;
 ok("区域档位矩阵已生成",
    matrix.includes("国内") && matrix.includes("海外") && matrix.includes("旗舰"),
    "");
+// 指数 A / B
+const IDX = sandbox.window.TECI_DATA.indices || {};
+ok("数据含指数存档", Array.isArray(IDX.as_of) && IDX.as_of.length >= 1,
+   (IDX.as_of ? IDX.as_of.length : 0) + " 个数据点");
+ok("指数口径齐全", !!(IDX.current && IDX.current.a_q40 != null && IDX.current.b_p1_0 != null),
+   JSON.stringify(IDX.current || {}).slice(0, 60));
+ok("指数表已渲染", (get("#idx-a-table").innerHTML.match(/<tr>/g) || []).length >= 3, "A 表");
+ok("指数图注已生成", get("#idx-note").textContent.length > 10, get("#idx-note").textContent.slice(0, 40) + "…");
+
 ok("矩阵对空档位有解释", get("#matrix-note").textContent.includes("不是漏数"), get("#matrix-note").textContent.slice(0, 30) + "…");
 
 // 新增：采购计算器

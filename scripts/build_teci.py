@@ -342,6 +342,79 @@ def load_rows_from_snapshot() -> tuple[list[dict], str]:
     return rows, as_of
 
 
+# 指数 A：这些智能分门槛下的最低价
+INDEX_SCORE_FLOORS = [40, 50, 55]
+# 指数 B：这些价格上限（USD/百万 token）内能买到的最高分
+INDEX_PRICE_CAPS = [0.2, 0.5, 1.0, 2.0]
+
+
+def _col(name: str) -> str:
+    return name.replace(".", "_")
+
+
+def index_points(rows: list[dict]) -> dict:
+    """当天各口径的原始值。"""
+    out: dict = {}
+    for q in INDEX_SCORE_FLOORS:
+        cand = [r["blended"] for r in rows if r["score"] is not None and r["score"] >= q]
+        out[f"a_q{q}"] = round(min(cand), 4) if cand else None
+    for b in INDEX_PRICE_CAPS:
+        cand = [r["score"] for r in rows if r["score"] is not None and r["blended"] <= b]
+        out[f"b_p{_col(str(b))}"] = round(max(cand), 2) if cand else None
+    return out
+
+
+def build_indices(rows: list[dict], as_of: str) -> dict:
+    """写入当天数据，并返回以首日为 100 的指数序列。"""
+    path = DATA_DIR / "teci_index.csv"
+    today = index_points(rows)
+    cols = ["as_of"] + list(today.keys())
+
+    rows_hist: list[dict] = []
+    if path.exists():
+        with path.open(encoding="utf-8-sig") as f:
+            rows_hist = [r for r in csv.DictReader(f) if r.get("as_of") and r["as_of"] != as_of]
+
+    base = {"as_of": as_of}
+    base.update({k: ("" if v is None else v) for k, v in today.items()})
+    rows_hist.append(base)
+    rows_hist.sort(key=lambda r: r["as_of"])
+
+    with path.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows_hist)
+
+    # 以每种口径「第一个有值的日子」为基期，折算成 100
+    level: dict = {k: [] for k in today}
+    baselines: dict = {}
+    for k in today:
+        for r in rows_hist:
+            v = r.get(k)
+            if v not in ("", None):
+                baselines[k] = float(v)
+                break
+    for r in rows_hist:
+        for k in today:
+            v = r.get(k)
+            b = baselines.get(k)
+            if v in ("", None) or not b:
+                level[k].append(None)
+            else:
+                level[k].append(round(100 * float(v) / b, 1))
+
+    return {
+        "as_of": [r["as_of"] for r in rows_hist],
+        "raw": {k: [None if r.get(k) in ("", None) else float(r[k]) for r in rows_hist] for k in today},
+        "level": level,
+        "base": {k: round(b, 4) for k, b in baselines.items()},
+        "current": today,
+        "n_points": len(rows_hist),
+        "floors": INDEX_SCORE_FLOORS,
+        "caps": INDEX_PRICE_CAPS,
+    }
+
+
 def build() -> None:
     degraded = False
     raw_total = 0
@@ -426,6 +499,8 @@ def build() -> None:
         "frontier_cn": sorted(domestic_front(rows)),
         "top_cn": top_domestic(rows, 10),
     }
+
+    payload["indices"] = build_indices(rows, summary["as_of"])
 
     # 1) 截面明细
     DATA_DIR.mkdir(parents=True, exist_ok=True)

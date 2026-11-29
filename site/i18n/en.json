@@ -220,5 +220,22 @@
  "{v} · {t} · 智能分 {s} · 单价 {u}/百万 token": "{v} · {t} · score {s} · unit price {u} per million tokens",
  "/ 月（≈ ¥{c}）": "/ month (≈ ¥{c})",
  "按 {v} 百万 token/月、输入:输出 = {r} 估算。挂牌价口径，未含企业折扣，也不含 L3 的吞吐与重试损耗。": "Based on {v}M tokens/month at input:output {r}. List-price basis: no enterprise discount, no throughput or retry overhead from L3.",
- "同条件下最强的是 <b style=\"color:#e9edfb\">{name}</b>（智能分 {score}），月成本 {cost}，<b style=\"color:#fdba74\">贵 {ratio} 倍</b>。": "The strongest under the same conditions is <b style=\"color:#e9edfb\">{name}</b> (score {score}), monthly cost {cost}, <b style=\"color:#fdba74\">{ratio}× more expensive</b>."
+ "同条件下最强的是 <b style=\"color:#e9edfb\">{name}</b>（智能分 {score}），月成本 {cost}，<b style=\"color:#fdba74\">贵 {ratio} 倍</b>。": "The strongest under the same conditions is <b style=\"color:#e9edfb\">{name}</b> (score {score}), monthly cost {cost}, <b style=\"color:#fdba74\">{ratio}× more expensive</b>.",
+ "指数：AI 在变便宜，还是在变强": "Indices: is AI getting cheaper, or stronger?",
+ "把每天的数据压成两个互补的指数。": "Two complementary indices from the same daily snapshot.",
+ "固定能力看价格——达到某个智能分门槛，最低要多少钱；": "holds capability fixed and asks what the cheapest qualifying model costs;",
+ "固定预算看能力——同样的钱，能买到多强的模型。首日 = 100，上升方向不同：": "holds the budget fixed and asks how capable a model you can get. Day one = 100; note the directions differ:",
+ "A 上升代表同样的能力更贵了（变差），B 上升代表同样的钱买到更强（变好）。": "a rising A means the same capability got more expensive (worse); a rising B means the same budget buys more capability (better).",
+ "A · 恒定能力的价格指数": "A · Constant-capability price index",
+ "B · 恒定预算的能力指数": "B · Constant-budget capability index",
+ "达到某智能分门槛的最低混合价（USD / 百万 token）": "Lowest blended price at or above a capability floor (USD per million tokens)",
+ "某价格上限内能拿到的最高智能分": "Highest capability score available under a price cap",
+ "口径": "Measure",
+ "今日": "Today",
+ "指数": "Index",
+ "≥{q} 分": "score ≥ {q}",
+ "≤ ${b}/Mtok": "≤ ${b}/Mtok",
+ "目前只有 {n} 个数据点（{d}），折线从第二个数据点出现。每天自动累积，一个月后即可看出趋势。": "Only {n} data point so far ({d}). The line appears from the second point; data accumulates daily, so a trend is visible after about a month.",
+ "共 {n} 个数据点，{from} 至 {to}。首日 = 100。A 上升代表同样能力变贵，B 上升代表同样预算买到更强。": "{n} data points, {from} to {to}. Day one = 100. A rising means the same capability costs more; B rising means the same budget buys more capability.",
+ "固定预算看能力——同样的钱，能买到多强的模型。首日 = 100，上升方向不同： A 上升代表同样的能力更贵了（变差），B 上升代表同样的钱买到更强（变好）。": "holds the budget fixed and asks how capable a model you can get. Day one = 100, and note the directions differ: a rising A means the same capability got more expensive (worse), while a rising B means the same budget buys more capability (better)."
 }

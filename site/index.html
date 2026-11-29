@@ -277,6 +277,24 @@
     .lang-bar{position:static;margin:16px 0 0;justify-self:start;width:max-content}
   }
 
+  /* 指数区块 */
+  .idx-title{font-size:13.5px;font-weight:600;margin-bottom:2px}
+  .idx-sub{font-size:12.5px;color:var(--faint);margin-bottom:10px}
+  #idx-a,#idx-b{width:100%;height:auto}
+  .axis-t{fill:#8b95b5;font-size:10px}
+  .trend-line{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+  .idx-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .idx-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .idx-table{margin-top:10px}
+  .idx-tbl{width:100%;border-collapse:collapse;font-size:12px}
+  .idx-tbl th{text-align:right;color:var(--muted);font-weight:600;font-size:11px;
+    padding:6px 6px;border-bottom:1px solid var(--line-soft)}
+  .idx-tbl th:first-child{text-align:left}
+  .idx-tbl td{padding:6px;border-bottom:1px solid var(--line-soft);text-align:right;
+    font-variant-numeric:tabular-nums}
+  .idx-tbl td:first-child{text-align:left;font-variant-numeric:normal}
+  .idx-tbl tr:last-child td{border-bottom:none}
+
   /* 手机端：宽图表/宽表格改成横向滑动，保持真实宽度，字号不被压缩 */
   .chart-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
   .chart-hint{display:none;font-size:12px;color:var(--faint);margin:10px 0 0;text-align:center}
@@ -526,6 +544,30 @@
     <p class="chart-hint">← 左右滑动查看完整图表 →</p>
   </div>
   <p class="note" id="scatter-note"></p>
+</section>
+
+<section>
+  <h2>指数：AI 在变便宜，还是在变强</h2>
+  <p class="lead">把每天的数据压成两个互补的指数。<strong>A</strong> 固定能力看价格——达到某个智能分门槛，最低要多少钱；
+     <strong>B</strong> 固定预算看能力——同样的钱，能买到多强的模型。首日 = 100，上升方向不同：
+     A 上升代表同样的能力更贵了（变差），B 上升代表同样的钱买到更强（变好）。</p>
+  <div class="twocol">
+    <div class="card">
+      <div class="idx-title">A · 恒定能力的价格指数</div>
+      <div class="idx-sub">达到某智能分门槛的最低混合价（USD / 百万 token）</div>
+      <div class="idx-legend" id="idx-a-legend"></div>
+      <svg id="idx-a" viewBox="0 0 460 232" role="img" aria-label="指数 A 走势"></svg>
+      <div class="idx-table" id="idx-a-table"></div>
+    </div>
+    <div class="card">
+      <div class="idx-title">B · 恒定预算的能力指数</div>
+      <div class="idx-sub">某价格上限内能拿到的最高智能分</div>
+      <div class="idx-legend" id="idx-b-legend"></div>
+      <svg id="idx-b" viewBox="0 0 460 232" role="img" aria-label="指数 B 走势"></svg>
+      <div class="idx-table" id="idx-b-table"></div>
+    </div>
+  </div>
+  <p class="note" id="idx-note"></p>
 </section>
 
 <section>
@@ -1017,6 +1059,126 @@
     });
     el.addEventListener('mouseleave', ()=>{ tip.style.opacity = 0; });
   });
+
+  // ---------- 指数 A / B ----------
+  const IDX = D.indices || null;
+
+  function idxLabelA(k) {
+    const q = k.replace('a_q', '');
+    return T('≥{q} 分', { q });
+  }
+  function idxLabelB(k) {
+    const b = k.replace('b_p', '').replace('_', '.');
+    return T('≤ ${b}/Mtok', { b });
+  }
+
+  function renderTrend(svgEl, dates, series) {
+    if (!svgEl) return;
+    const W = 460, H = 232, M = { l: 46, r: 14, t: 16, b: 30 };
+    const iw = W - M.l - M.r, ih = H - M.t - M.b;
+    const vals = [];
+    series.forEach(se => se.values.forEach(v => { if (v != null) vals.push(v); }));
+    if (!dates || dates.length < 2 || vals.length < 2) {
+      svgEl.innerHTML = '';
+      svgEl.style.display = 'none';
+      return;
+    }
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.18 || 6;
+    // 纵轴取整：用 1/2/5×10^n 的步长，避免出现 105 / 96 / 88 这种刻度
+    const span = (hi - lo) + pad * 2 || 10;
+    const rawStep = span / 4;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10) * mag;
+    const y0 = Math.floor((lo - pad) / step) * step;
+    const y1 = Math.ceil((hi + pad) / step) * step;
+    const X = i => M.l + (i / (dates.length - 1)) * iw;
+    const Y = v => M.t + ih - ((v - y0) / (y1 - y0)) * ih;
+
+    let s = '<g class="grid">';
+    for (let v = y0; v <= y1 + 1e-9; v += step) {
+      s += `<line x1="${M.l}" y1="${Y(v)}" x2="${M.l + iw}" y2="${Y(v)}"/>`;
+      s += `<text class="axis-t" x="${M.l - 8}" y="${Y(v) + 4}" text-anchor="end">${Math.round(v)}</text>`;
+    }
+    [0, dates.length - 1].forEach((i, idx) => {
+      s += `<text class="axis-t" x="${X(i)}" y="${M.t + ih + 18}" text-anchor="${idx === 0 ? 'start' : 'end'}">${dates[i].slice(5)}</text>`;
+    });
+    s += '</g>';
+
+    series.forEach(se => {
+      const pts = [];
+      se.values.forEach((v, i) => { if (v != null) pts.push(`${X(i)},${Y(v)}`); });
+      if (pts.length > 1) {
+        s += `<polyline class="trend-line" points="${pts.join(' ')}" style="stroke:${se.color}"/>`;
+      }
+      se.values.forEach((v, i) => {
+        if (v != null) s += `<circle cx="${X(i)}" cy="${Y(v)}" r="2.6" fill="${se.color}"/>`;
+      });
+    });
+    svgEl.innerHTML = s;
+    svgEl.style.display = '';
+  }
+
+  function renderIdxLegend(el, series) {
+    if (!el) return;
+    el.innerHTML = series.map(se =>
+      `<span><i style="background:${se.color}"></i>${se.label}</span>`).join('');
+  }
+
+  function show(el, on) {
+    if (!el) return;
+    el.style.display = on ? '' : 'none';
+  }
+
+  function renderIdxTable(el, keys, labelFn, fmt) {
+    if (!el || !IDX) return;
+    const last = k => {
+      const arr = (IDX.raw && IDX.raw[k]) || [];
+      return arr.length ? arr[arr.length - 1] : null;
+    };
+    const lastLv = k => {
+      const arr = (IDX.level && IDX.level[k]) || [];
+      return arr.length ? arr[arr.length - 1] : null;
+    };
+    el.innerHTML = '<table class="idx-tbl"><thead><tr>' +
+      `<th>${tr('口径')}</th><th>${tr('今日')}</th><th>${tr('指数')}</th>` +
+      '</tr></thead><tbody>' +
+      keys.map(k => {
+        const raw = last(k), lv = lastLv(k);
+        return `<tr><td>${labelFn(k)}</td><td>${raw == null ? '—' : fmt(raw)}</td>` +
+               `<td>${lv == null ? '—' : lv.toFixed(1)}</td></tr>`;
+      }).join('') + '</tbody></table>';
+  }
+
+  if (IDX && IDX.as_of && IDX.as_of.length) {
+    const dates = IDX.as_of;
+    const seriesA = [
+      { values: IDX.level.a_q40 || [], color: '#5eead4', label: idxLabelA('a_q40') },
+      { values: IDX.level.a_q55 || [], color: '#a78bfa', label: idxLabelA('a_q55') },
+    ];
+    const seriesB = [
+      { values: IDX.level.b_p0_2 || [], color: '#67e8f9', label: idxLabelB('b_p0_2') },
+      { values: IDX.level.b_p1_0 || [], color: '#f0abfc', label: idxLabelB('b_p1_0') },
+    ];
+    renderTrend($('#idx-a'), dates, seriesA);
+    renderTrend($('#idx-b'), dates, seriesB);
+    // 只有一个数据点时没有曲线，图例也一起隐藏，避免误导
+    const hasLine = dates.length >= 2;
+    renderIdxLegend($('#idx-a-legend'), seriesA);
+    renderIdxLegend($('#idx-b-legend'), seriesB);
+    show($('#idx-a-legend'), hasLine);
+    show($('#idx-b-legend'), hasLine);
+    renderIdxTable($('#idx-a-table'), ['a_q40', 'a_q50', 'a_q55'], idxLabelA, v => usd(v));
+    renderIdxTable($('#idx-b-table'), ['b_p0_2', 'b_p0_5', 'b_p1_0', 'b_p2_0'], idxLabelB, v => v.toFixed(1));
+
+    const n = IDX.n_points || dates.length;
+    $('#idx-note').textContent = n < 2
+      ? T('目前只有 {n} 个数据点（{d}），折线从第二个数据点出现。每天自动累积，一个月后即可看出趋势。',
+          { n, d: dates[0] })
+      : T('共 {n} 个数据点，{from} 至 {to}。首日 = 100。A 上升代表同样能力变贵，B 上升代表同样预算买到更强。',
+          { n, from: dates[0], to: dates[dates.length - 1] });
+  }
 
   // ---------- tier bars ----------
   const tiers = [['旗舰','#fb923c'],['中端','#818cf8'],['轻量','#34d399']];
