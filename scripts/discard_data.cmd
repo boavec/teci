@@ -25,14 +25,14 @@ if not defined GIT (
   echo.
   echo Use GitHub Desktop instead:
   echo   1. Open the Changes panel
-  echo   2. Right-click data\teci_history.csv  -^> Discard changes
+  echo   2. Right-click each file under data\  -^> Discard changes
   echo   3. Right-click data\teci_snapshot.csv -^> Discard changes
   echo.
   pause
   exit /b 1
 )
 
-"%GIT%" checkout -- data/teci_history.csv data/teci_snapshot.csv
+"%GIT%" checkout -- "data/*.csv"
 if errorlevel 1 (
   echo Failed to restore.
   echo Use GitHub Desktop: right-click the two files -^> Discard changes.
@@ -40,7 +40,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Restored data\teci_history.csv and data\teci_snapshot.csv to the repo version.
+echo Restored all CSV files under data\ to the repo version.
 echo You can commit and push now.
 pause
 exit /b 0
