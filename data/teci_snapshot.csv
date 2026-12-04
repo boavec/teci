@@ -21,7 +21,6 @@ nvidia/nemotron-3-nano-30b-a3b,NVIDIA: Nemotron 3 Nano 30B A3B,NVIDIA,海外,未
 rekaai/reka-edge,Reka Edge,rekaai,海外,未评级,0.1,0.1,0.1,,,16384,2026-03-20
 liquid/lfm-3-1.7b,LiquidAI: LFM3-1.7B,Liquid AI,海外,轻量,0.08,0.2,0.104,6.0,0.0173,262144,2026-11-06
 qwen/qwen3.5-flash-02-23,Qwen: Qwen3.5-Flash,阿里 Qwen,国内,未评级,0.065,0.26,0.104,,,1000000,2026-02-25
-inclusionai/ling-3.1-flash,inclusionAI: Ling 3.1 Flash,InclusionAI,国内,轻量,0.075,0.225,0.105,30.0,0.0035,1048576,2026-10-02
 deepseek/deepseek-v4-flash,DeepSeek: DeepSeek V4 Flash 0423,DeepSeek,国内,未评级,0.09,0.18,0.108,,,1048576,2026-04-24
 tencent/hy4-flash,Tencent: Hy4 flash,腾讯,国内,轻量,0.07,0.281,0.1122,24.0,0.0047,1048576,2026-11-16
 google/gemma-4-26b-a4b-it,Google: Gemma 4 26B A4B ,Google,海外,轻量,0.0765,0.255,0.1122,4.0,0.028,262144,2026-04-03
@@ -58,7 +57,7 @@ upstage/solar-pro4,Upstage: Solar Pro 4,upstage,海外,轻量,0.15,0.6,0.24,14.0
 google/gemma-4-31b-it,Google: Gemma 4 31B,Google,海外,轻量,0.2,0.4,0.24,4.0,0.06,262144,2026-04-02
 mistralai/mistral-small-2603,Mistral: Mistral Small 4,Mistral,海外,轻量,0.15,0.6,0.24,4.0,0.06,262144,2026-03-16
 qwen/qwen3-coder-next,Qwen: Qwen3 Coder Next,阿里 Qwen,国内,未评级,0.12,0.8,0.256,,,262144,2026-02-04
-qwen/qwen3.6-35b-a3b,Qwen: Qwen3.6 35B A3B,阿里 Qwen,国内,未评级,0.12,0.9,0.276,,,262144,2026-04-27
+qwen/qwen3.6-35b-a3b,Qwen: Qwen3.6 35B A3B,阿里 Qwen,国内,未评级,0.116,0.867,0.2662,,,262144,2026-04-27
 xiaomi/mimo-v2.6-flash-mopd,Xiaomi: MiMo-V2.6-Flash-MOPD,xiaomi,国内,未评级,0.25,0.5,0.3,,,1048576,2026-11-23
 deepseek/deepseek-v4-flash-vision-exp,DeepSeek: DeepSeek V4 Flash Vision Exp,DeepSeek,国内,未评级,0.2156,0.6468,0.3018,,,1048576,2026-08-21
 qwen/qwen3.5-35b-a3b,Qwen: Qwen3.5-35B-A3B,阿里 Qwen,国内,未评级,0.14,1.0,0.312,,,262144,2026-02-25
@@ -69,6 +68,7 @@ stepfun/step-3.7-flash,StepFun: Step 3.7 Flash,stepfun,国内,未评级,0.2,1.15
 openai/gpt-5.6-luna-pro,OpenAI: GPT-5.6 Luna Pro,OpenAI,海外,未评级,0.2,1.2,0.4,,,1050000,2026-07-09
 openai/gpt-5.6-luna,OpenAI: GPT-5.6 Luna,OpenAI,海外,轻量,0.2,1.2,0.4,24.0,0.0167,1050000,2026-07-09
 openai/gpt-5.4-nano,OpenAI: GPT-5.4 Nano,OpenAI,海外,未评级,0.2,1.25,0.41,,,400000,2026-03-17
+inclusionai/ling-3.1-flash,inclusionAI: Ling 3.1 Flash,InclusionAI,国内,轻量,0.3,0.9,0.42,30.0,0.014,1048576,2026-10-02
 perceptron/perceptron-mk1.5,Perceptron: Perceptron Mk1.5,perceptron,海外,未评级,0.15,1.5,0.42,,,36864,2026-09-25
 perceptron/perceptron-mk1,Perceptron: Perceptron Mk1,perceptron,海外,未评级,0.15,1.5,0.42,,,32768,2026-05-12
 z-ai/glm-4.6v,Z.ai: GLM 4.6V,智谱,国内,未评级,0.3,0.9,0.42,,,131072,2025-12-08
@@ -116,8 +116,8 @@ google/gemini-3.1-flash-image-preview,Google: Nano Banana 2 (Gemini 3.1 Flash Im
 google/gemini-3-flash-preview,Google: Gemini 3 Flash Preview,Google,海外,未评级,0.5,3.0,1.0,,,1048576,2025-12-17
 deepseek/deepseek-v4-pro,DeepSeek: DeepSeek V4 Pro 0423,DeepSeek,国内,轻量,0.89,1.5069,1.0134,21.0,0.0483,1048576,2026-04-24
 elorian/glimpse,Elorian: Glimpse,Elorian,海外,未评级,0.6,3.0,1.08,,,262144,2026-10-17
-~deepseek/deepseek-pro-latest,DeepSeek: DeepSeek Pro Latest,~deepseek,海外,未评级,0.2942,4.4,1.1154,,,1048576,2026-09-14
-deepseek/deepseek-v4-pro-0813,DeepSeek: DeepSeek V4 Pro 0813,DeepSeek,国内,轻量,0.2942,4.4,1.1154,23.0,0.0485,1048576,2026-08-12
+~deepseek/deepseek-pro-latest,DeepSeek: DeepSeek Pro Latest,~deepseek,海外,未评级,0.2941,4.4,1.1153,,,1048576,2026-09-14
+deepseek/deepseek-v4-pro-0813,DeepSeek: DeepSeek V4 Pro 0813,DeepSeek,国内,轻量,0.2941,4.4,1.1153,23.0,0.0485,1048576,2026-08-12
 qwen/qwen3.5-397b-a17b,Qwen: Qwen3.5 397B A17B,阿里 Qwen,国内,未评级,0.5,3.6,1.12,,,262144,2026-02-16
 z-ai/glm-5.2,Z.ai: GLM 5.2,智谱,国内,未评级,0.007,5.8,1.1656,,,1048576,2026-06-16
 tencent/hy4-preview,Tencent: Hy4 preview,腾讯,国内,未评级,0.834,2.501,1.1674,,,1048576,2026-08-28
