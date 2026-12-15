@@ -30,6 +30,7 @@ permissions:
   contents: write # 把数据提交回去，历史序列才能累积
   pages: write
   id-token: write
+  issues: write # 失败时在仓库里开 issue 提醒
 
 concurrency:
   group: teci-pages
@@ -90,3 +91,33 @@ jobs:
             git commit -m "data: $(date -u +%F) 自动更新"
             git push
           fi
+
+      # 失败提醒：任何一步失败就在这里开 issue（已有未关闭的 issue 就追加评论）。
+      # 作用：不用你去翻 Actions 页面，仓库首页就能看到红色提示。
+      - name: 失败时提醒
+        if: failure()
+        uses: actions/github-script@v7
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        with:
+          script: |
+            const runUrl = process.env.RUN_URL;
+            const today = new Date().toISOString().slice(0, 10);
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner, repo, state: 'open', per_page: 50,
+            });
+            const existing = issues.find(i => i.title.startsWith('每日更新失败'));
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number: existing.number,
+                body: `再次失败（${today}，${context.sha.slice(0, 7)}）：${runUrl}`,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner, repo,
+                title: `每日更新失败（${today}）`,
+                body: `每日更新工作流失败，线上数据没有更新。\n\n- 触发：${context.eventName}\n- 提交：${context.sha.slice(0, 7)}\n- 日志：${runUrl}\n\n修好后可以关闭这个 issue。`,
+              });
+            }
