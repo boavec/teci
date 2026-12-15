@@ -917,7 +917,11 @@
   const iw=W-M.l-M.r, ih=H-M.t-M.b;
   const pts = D.models.filter(m=>m.score!=null);
   const xmin=0, xmax=Math.max(70, Math.ceil(Math.max(...pts.map(p=>p.score))/10)*10);
-  const ymin=0.04, ymax=Math.max(20, Math.ceil(Math.max(...pts.map(p=>p.blended))));
+  // 纵轴下限跟着数据走：之前写死 0.04，出现更便宜的模型时点会被画到画布外
+  const rawMin = Math.min(...pts.map(p => p.blended));
+  const rawMax = Math.max(...pts.map(p => p.blended));
+  const ymin = Math.min(0.04, rawMin * 0.85);
+  const ymax = Math.max(20, Math.ceil(rawMax));
   const X = v => M.l + (v-xmin)/(xmax-xmin)*iw;
   const Y = v => M.t + ih - (Math.log10(v)-Math.log10(ymin))/(Math.log10(ymax)-Math.log10(ymin))*ih;
 
@@ -930,7 +934,7 @@
   </defs>`;
 
   s += '<g class="grid">';
-  [0.05,0.1,0.2,0.5,1,2,5,10,20].filter(v=>v>=ymin&&v<=ymax).forEach(v=>{
+  [0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20].filter(v=>v>=ymin&&v<=ymax).forEach(v=>{
     s += `<line x1="${M.l}" y1="${Y(v)}" x2="${M.l+iw}" y2="${Y(v)}"/>`;
   });
   for(let v=Math.ceil(xmin/10)*10; v<=xmax; v+=10){
@@ -940,7 +944,7 @@
 
   // axis labels
   s += `<g class="axis">`;
-  [0.05,0.1,0.2,0.5,1,2,5,10,20].filter(v=>v>=ymin&&v<=ymax).forEach(v=>{
+  [0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20].filter(v=>v>=ymin&&v<=ymax).forEach(v=>{
     s += `<text x="${M.l-10}" y="${Y(v)+4}" text-anchor="end">$${v}</text>`;
   });
   for(let v=Math.ceil(xmin/10)*10; v<=xmax; v+=10){
