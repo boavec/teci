@@ -54,6 +54,7 @@ openai/gpt-6-luna-pro,OpenAI: GPT-6 Luna Pro,OpenAI,海外,未评级,0.1,0.5,0.1
 openai/gpt-6-luna,OpenAI: GPT-6 Luna,OpenAI,海外,轻量,0.1,0.5,0.18,24.0,0.0075,1050000,2026-09-22
 ~openai/gpt-luna-latest,OpenAI: GPT Luna Latest,~openai,海外,未评级,0.1,0.5,0.18,,,1050000,2026-09-11
 ~anthropic/claude-haiku-latest,Anthropic: Claude Haiku Latest,~anthropic,海外,未评级,0.1,0.5,0.18,,,1000000,2026-04-27
+qwen/qwen3.5-35b-a3b,Qwen: Qwen3.5-35B-A3B,阿里 Qwen,国内,未评级,0.065,0.75,0.202,,,262144,2026-02-25
 nvidia/nemotron-3.5-super-vl,NVIDIA: Nemotron 3.5 Super VL,NVIDIA,海外,轻量,0.15,0.47,0.214,13.0,0.0165,1048576,2026-10-15
 qwen/qwen3.8-omni-flash,Qwen: Qwen3.8 Omni Flash,阿里 Qwen,国内,未评级,0.15,0.47,0.214,,,1000000,2026-09-21
 qwen/qwen3.8-flash,Qwen: Qwen3.8 Flash,阿里 Qwen,国内,未评级,0.15,0.47,0.214,,,1000000,2026-08-26
@@ -63,11 +64,10 @@ upstage/solar-pro4,Upstage: Solar Pro 4,upstage,海外,未评级,0.15,0.6,0.24,,
 google/gemma-4-31b-it,Google: Gemma 4 31B,Google,海外,未评级,0.2,0.4,0.24,,,262144,2026-04-02
 mistralai/mistral-small-2603,Mistral: Mistral Small 4,Mistral,海外,未评级,0.15,0.6,0.24,,,262144,2026-03-16
 qwen/qwen3-coder-next,Qwen: Qwen3 Coder Next,阿里 Qwen,国内,未评级,0.12,0.8,0.256,,,262144,2026-02-04
-qwen/qwen3.6-35b-a3b,Qwen: Qwen3.6 35B A3B,阿里 Qwen,国内,未评级,0.12,0.9,0.276,,,262144,2026-04-27
+qwen/qwen3.6-35b-a3b,Qwen: Qwen3.6 35B A3B,阿里 Qwen,国内,未评级,0.117,0.878,0.2692,,,262144,2026-04-27
 ricursiveai/ripple-65b-preview,Ricursive: Ripple 65B Preview,Ricursive,海外,未评级,0.2,0.6,0.28,,,131072,2026-11-04
 deepseek/deepseek-v4-flash-vision-exp,DeepSeek: DeepSeek V4 Flash Vision Exp,DeepSeek,国内,未评级,0.2156,0.6468,0.3018,,,1048576,2026-08-21
 kt/midm-k-3.0-pro,KT: Mi:dm K 3.0 Pro,KT,海外,未评级,0.2,0.8,0.32,,,261795,2026-11-05
-qwen/qwen3.5-35b-a3b,Qwen: Qwen3.5-35B-A3B,阿里 Qwen,国内,未评级,0.15,1.0,0.32,,,262144,2026-02-25
 z-ai/glm-5.3,Z.ai: GLM 5.3,智谱,国内,未评级,0.0697,1.4,0.3358,,,1048576,2026-08-18
 qwen/qwen3.8-27b:tee,Qwen: Qwen3.8 27B (TEE),阿里 Qwen,国内,未评级,0.075,1.56,0.372,,,262144,2026-08-14
 qwen/qwen3.6-flash,Qwen: Qwen3.6 Flash,阿里 Qwen,国内,未评级,0.1875,1.125,0.375,,,1000000,2026-04-27
@@ -117,6 +117,7 @@ minimax/minimax-m2.7,MiniMax: MiniMax M2.7,MiniMax,国内,未评级,0.6,1.8,0.84
 qwen/qwen3.6-27b:tee,Qwen: Qwen3.6 27B (TEE),阿里 Qwen,国内,未评级,0.31,3.04,0.856,,,262144,2026-04-27
 z-ai/glm-5,Z.ai: GLM 5,智谱,国内,未评级,0.6,1.92,0.864,,,204800,2026-02-11
 bytedance-seed/seed-2-1-turbo,ByteDance Seed: Seed 2.1 Turbo,字节 Seed,国内,未评级,0.5,2.5,0.9,,,262144,2026-08-12
+moonshotai/kimi-k2.5,MoonshotAI: Kimi K2.5,Moonshot,国内,未评级,0.5,2.5,0.9,,,262144,2026-01-27
 ~deepseek/deepseek-pro-latest,DeepSeek: DeepSeek Pro Latest,~deepseek,海外,未评级,0.66,1.98,0.924,,,1048576,2026-09-14
 deepseek/deepseek-v4-pro-0813,DeepSeek: DeepSeek V4 Pro 0813,DeepSeek,国内,未评级,0.66,1.98,0.924,,,1048576,2026-08-12
 nex-agi/nex-ic,Nex AGI: Nex-IC,Nex AGI,海外,未评级,0.6,2.4,0.96,,,262144,2026-12-17
@@ -130,8 +131,6 @@ qwen/qwen3.6-27b,Qwen: Qwen3.6 27B,阿里 Qwen,国内,未评级,0.45,3.2,1.0,,,2
 google/gemini-3.1-flash-image-preview,Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview),Google,海外,未评级,0.5,3.0,1.0,,,65536,2026-02-26
 deepseek/deepseek-v4-pro,DeepSeek: DeepSeek V4 Pro 0423,DeepSeek,国内,未评级,0.8812,1.5082,1.0066,,,1048576,2026-04-24
 elorian/glimpse,Elorian: Glimpse,Elorian,海外,未评级,0.6,3.0,1.08,,,262144,2026-10-17
-moonshotai/kimi-k2.5,MoonshotAI: Kimi K2.5,Moonshot,国内,未评级,0.6,3.0,1.08,,,262144,2026-01-27
-amazon/ergo-1.0,Amazon Ergo,Amazon,海外,轻量,0.78,2.34,1.092,35.0,0.0312,1048576,2026-12-01
 moonshotai/kimi-k2.6,MoonshotAI: Kimi K2.6,Moonshot,国内,未评级,0.65,3.41,1.202,,,262144,2026-04-20
 moonshotai/kimi-k2.7-code,MoonshotAI: Kimi K2.7 Code,Moonshot,国内,未评级,0.63,3.5,1.204,,,262144,2026-06-12
 amazon/ergo-1.0:tee,Amazon Ergo (TEE),Amazon,海外,轻量,0.85,2.65,1.21,35.0,0.0346,1048576,2026-12-01
@@ -141,6 +140,7 @@ z-ai/glm-5.1,Z.ai: GLM 5.1,智谱,国内,未评级,0.94,2.95,1.342,,,204800,2026
 z-ai/glm-5.1:tee,Z.ai: GLM 5.1 (TEE),智谱,国内,未评级,0.94,2.95,1.342,,,202752,2026-04-07
 google/gemini-3.7-flash,Google: Gemini 3.7 Flash,Google,海外,未评级,0.75,3.75,1.35,,,1048576,2026-08-13
 google/gemini-3.6-flash,Google: Gemini 3.6 Flash,Google,海外,未评级,0.75,3.75,1.35,,,1048576,2026-07-21
+amazon/ergo-1.0,Amazon Ergo,Amazon,海外,轻量,1.0,3.0,1.4,35.0,0.04,1048576,2026-12-01
 google/gemini-3.8-flash,Google: Gemini 3.8 Flash,Google,海外,未评级,0.825,4.125,1.485,,,1048576,2026-09-02
 x-ai/grok-4.3,SpaceXSI: Grok 4.3,xAI,海外,未评级,1.25,2.5,1.5,,,1000000,2026-04-30
 ~openai/gpt-mini-latest,OpenAI: GPT Mini Latest,~openai,海外,未评级,0.75,4.5,1.5,,,400000,2026-04-27
